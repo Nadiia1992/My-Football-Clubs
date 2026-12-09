@@ -5,7 +5,7 @@ import { ClubsProvider } from '../context/ClubsContext';
 export default function App() {
   return (
       <div className="app">
-      <h1>⚽ Футбольные клубы</h1>
+      <h1>⚽ Футбольні клуби</h1>
         <ClubsProvider>
           <ClubForm />
           <ClubList />

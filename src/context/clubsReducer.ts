@@ -6,8 +6,8 @@ export type Action =
   | { type: 'DELETE'; payload: string }
   | { type: 'LOAD'; payload: Club[] };
 
-// reducer — это функция, которая описывает как должно 
-// изменяться состояние в ответ на некоторое действие.
+// reducer — це функція, яка описує, як має
+// змінюватися стан у відповідь на певну дію.
 export function clubsReducer(state: Club[], action: Action): Club[] {
   switch (action.type) {
     case 'ADD':

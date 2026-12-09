@@ -4,9 +4,9 @@ import Swal from 'sweetalert2';
 import { ClubsContext } from '../context/ClubsContext';
 
 export function ClubForm() {
-  // useContext — это хук для чтения данных из Context.
-  // подписывает компонент на изменения Context и 
-  // автоматически вызывает ререндер при изменении данных
+  // useContext — це хук для читання даних із Context.
+  // підписує компонент на зміни Context і
+  // автоматично викликає ререндер при зміні даних
   const { dispatch } = useContext(ClubsContext);
 
   const [form, setForm] = useState({
@@ -30,7 +30,7 @@ export function ClubForm() {
 
     Swal.fire({
       icon: 'success',
-      title: 'Клуб добавлен',
+      title: 'Клуб додано',
       timer: 1500,
       showConfirmButton: false
     });
@@ -40,15 +40,15 @@ export function ClubForm() {
 
   return (
     <div className="card">
-      <input placeholder="Название" value={form.name}
+      <input placeholder="Назва" value={form.name}
         onChange={e => setForm({ ...form, name: e.target.value })} />
-      <input placeholder="Город" value={form.city}
+      <input placeholder="Місто" value={form.city}
         onChange={e => setForm({ ...form, city: e.target.value })} />
-      <input placeholder="Страна" value={form.country}
+      <input placeholder="Країна" value={form.country}
         onChange={e => setForm({ ...form, country: e.target.value })} />
-      <input type="number" placeholder="Год основания" value={form.founded}
+      <input type="number" placeholder="Рік заснування" value={form.founded}
         onChange={e => setForm({ ...form, founded: e.target.value })} />
-      <button onClick={submit}>Добавить</button>
+      <button onClick={submit}>Додати</button>
     </div>
   );
 }

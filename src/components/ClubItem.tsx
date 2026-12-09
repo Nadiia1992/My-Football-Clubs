@@ -3,9 +3,9 @@ import Swal from 'sweetalert2';
 import { ClubsContext } from '../context/ClubsContext';
 
 export function ClubItem({ clubId }: { clubId: string }) {
-  // useContext — это хук для чтения данных из Context.
-  // подписывает компонент на изменения Context и 
-  // автоматически вызывает ререндер при изменении данных
+  // useContext — це хук для читання даних із Context.
+  // підписує компонент на зміни Context і
+  // автоматично викликає ререндер при зміні даних
   const { clubs, dispatch } = useContext(ClubsContext);
 
   const club = clubs.find(c => c.id === clubId);
@@ -20,7 +20,7 @@ export function ClubItem({ clubId }: { clubId: string }) {
 
     Swal.fire({
       icon: 'success',
-      title: 'Клуб обновлён',
+      title: 'Клуб оновлено',
       timer: 1500,
       showConfirmButton: false
     });
@@ -28,11 +28,11 @@ export function ClubItem({ clubId }: { clubId: string }) {
 
   const remove = async () => {
     const result = await Swal.fire({
-      title: 'Удалить клуб?',
+      title: 'Видалити клуб?',
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonText: 'Да',
-      cancelButtonText: 'Отмена'
+      confirmButtonText: 'Так',
+      cancelButtonText: 'Скасувати'
     });
 
     if (result.isConfirmed) {
@@ -40,7 +40,7 @@ export function ClubItem({ clubId }: { clubId: string }) {
 
       Swal.fire({
         icon: 'success',
-        title: 'Клуб удалён',
+        title: 'Клуб видалено',
         timer: 1500,
         showConfirmButton: false
       });
@@ -59,15 +59,19 @@ export function ClubItem({ clubId }: { clubId: string }) {
             onChange={e => setData({ ...data, country: e.target.value })} />
           <input type="number" value={data.founded}
             onChange={e => setData({ ...data, founded: +e.target.value })} />
-          <button onClick={save}>Сохранить</button>
+          <div className="card-actions">
+            <button onClick={save}>Зберегти</button>
+          </div>
         </>
       ) : (
         <>
           <h3>{club.name}</h3>
           <p>{club.city}, {club.country}</p>
-          <p>Основан: {club.founded}</p>
-          <button onClick={() => setEdit(true)}>✏️</button>
-          <button onClick={remove}>🗑️</button>
+          <p>Засновано: {club.founded}</p>
+          <div className="card-actions">
+            <button className="icon-btn" onClick={() => setEdit(true)}>✏️</button>
+            <button className="icon-btn" onClick={remove}>🗑️</button>
+          </div>
         </>
       )}
     </div>

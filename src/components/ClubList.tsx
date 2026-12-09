@@ -3,9 +3,9 @@ import { ClubsContext } from '../context/ClubsContext';
 import { ClubItem } from './ClubItem';
 
 export function ClubList() {
-  // useContext — это хук для чтения данных из Context.
-  // подписывает компонент на изменения Context и 
-  // автоматически вызывает ререндер при изменении данных
+  // useContext — це хук для читання даних із Context.
+  // підписує компонент на зміни Context і
+  // автоматично викликає ререндер при зміні даних
   const { clubs } = useContext(ClubsContext);
 
   return (
