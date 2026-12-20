@@ -141,3 +141,55 @@ button:active {
   gap: 20px;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
 }
+
+
+
+.filters-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.filters-panel h3 {
+  margin-bottom: 8px;
+  color: #1e293b;
+}
+
+.filters-panel label {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #334155;
+}
+
+.filters-panel select {
+  width: 100%;
+  padding: 11px 14px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: #0f172a;
+  background-color: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 10px;
+  outline: none;
+  cursor: pointer;
+}
+
+.filters-panel select:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+.filters-panel button {
+  align-self: flex-start;
+  margin-top: 8px;
+}
+
+@media (max-width: 600px) {
+  .filters-panel button {
+    width: 100%;
+  }
+
+  .app {
+    padding: 24px 14px 40px;
+  }
+}

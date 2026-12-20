@@ -47,6 +47,14 @@ export function ClubItem({ clubId }: { clubId: string }) {
     }
   };
 
+    // Додавання або видалення клубу з обраного
+  const toggleFavorite = () => {
+    dispatch({
+      type: 'TOGGLE_FAVORITE',
+      payload: club.id
+    });
+  };
+
   return (
     <div className="card">
       {edit ? (
@@ -68,7 +76,15 @@ export function ClubItem({ clubId }: { clubId: string }) {
           <h3>{club.name}</h3>
           <p>{club.city}, {club.country}</p>
           <p>Засновано: {club.founded}</p>
-          <div className="card-actions">
+                   <div className="card-actions">
+            <button
+              className="icon-btn"
+              onClick={toggleFavorite}
+              title="Додати або видалити з обраного"
+            >
+              {club.isFavorite ? '⭐' : '☆'}
+            </button>
+
             <button className="icon-btn" onClick={() => setEdit(true)}>✏️</button>
             <button className="icon-btn" onClick={remove}>🗑️</button>
           </div>

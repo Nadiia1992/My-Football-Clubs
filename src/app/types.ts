@@ -1,18 +1,36 @@
 export interface Club {
-  id: string,
-  name: string,
-  city: string,
-  country: string,
-  founded: number
+  id: string;
+  name: string;
+  city: string;
+  country: string;
+  founded: number;
+  isFavorite?: boolean;
 }
 
-// Action - це discriminated union type (розмічене об'єднання типів)
-// Тип Action може бути одним із кількох варіантів
-// type — це дискримінатор, за ним TypeScript розуміє,
-// який саме варіант union зараз використовується
-// payload — це дані, які потрібні reducer, щоб змінити state
+
 export type Action =
-  | { type: 'ADD_CLUB'; payload: Club }
-  | { type: 'UPDATE_CLUB'; payload: Club }
-  | { type: 'DELETE_CLUB'; payload: string }
-  | { type: 'LOAD_CLUBS'; payload: Club[] }
+  | { type: 'ADD'; payload: Club }
+  | { type: 'UPDATE'; payload: Club }
+  | { type: 'DELETE'; payload: string }
+  | { type: 'LOAD'; payload: Club[] }
+  | { type: 'TOGGLE_FAVORITE'; payload: string };
+
+
+
+export interface FilterState {
+  country: string;
+  city: string;
+  showFavorites: boolean;
+  sort: 'none' | 'asc' | 'desc';
+  
+}
+
+
+export type FilterAction =
+  | { type: 'SET_COUNTRY'; payload: string }
+  | { type: 'SET_CITY'; payload: string }
+  | { type: 'SET_SORT'; payload: FilterState['sort'] }
+  | { type: 'RESET_FILTERS' }
+  | { type: 'SET_FAVORITES_ONLY'; payload: boolean };
+
+
